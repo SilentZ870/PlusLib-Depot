@@ -4,8 +4,10 @@ Independent, opt-in feature source packages for [PlusLib Marketplace](https://gi
 
 The Marketplace desktop app and CLI read this depot's protected index. The app's own release channel is separate, so a compatible new feature or feature update does not require republishing Marketplace.
 
-- [SDK and developer workflow](FEATURE_RELEASES.md)
-- [contributor guide](contributor.md)
+- [Start here: contributing a feature or update](contributor.md)
+- [Step-by-step SDK walkthrough with example code](SDK_WALKTHROUGH.md)
+- [Detailed SDK and release reference](FEATURE_RELEASES.md)
+- [Contribute to the Marketplace app or CLI instead](https://github.com/Official-3796B/PlusLib-Marketplace/blob/main/contributor.md)
 - [Marketplace documentation](https://official-3796b.github.io/PlusLib-Marketplace/)
 - [Feature package releases](https://github.com/Official-3796B/PlusLib-Depot/releases)
 
