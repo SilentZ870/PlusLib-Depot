@@ -1,0 +1,157 @@
+{
+  "features": {
+    "auto-grab": {
+      "0.1.0": {
+        "members": {
+          "include/pluslib_extensions/auto-grab/LICENSE": "d7ef7871f68d00e93b9ab6502e7b8ac25cf15758cc901944d27764dc036233cc",
+          "include/pluslib_extensions/auto-grab/NOTICE.md": "48e80de76913d82a8715e639070ee641b2d5727773718cac97e08f7960918144",
+          "include/pluslib_extensions/auto_grab.hpp": "459d4e2fb7deebfc115d12693df4ba30e71152fe0155998bcf9d1d524a67e4b6"
+        },
+        "metadata": {
+          "description": "Optional distance-based grab trigger with consecutive samples and rearm hysteresis. It issues a request only; your code controls the mechanism.",
+          "header": "pluslib_extensions/auto_grab.hpp",
+          "kernel_versions": [
+            "4.2.1",
+            "4.2.2"
+          ],
+          "kind": "helper",
+          "lemlib_versions": [
+            "0.5.6"
+          ],
+          "name": "Auto Grab"
+        },
+        "motion_compat": null,
+        "sha256": "d4e8ed382c59d9fb852b8e54e6512e78184fe94bd83164bda9d4b0a8fe12e771",
+        "size": 3835,
+        "tested_gains": {}
+      }
+    },
+    "custom-motions": {
+      "1.0.0": {
+        "members": {
+          "overlay/custom-motions/include/lemlib/chassis/chassis.hpp": "f10ca662cffb7053a967fd423687c0768d113935be95987b0b68a315992f7a38",
+          "overlay/custom-motions/include/lemlib/pose.hpp": "fb09b51b5182acbcca150951735bd981051352f0eef23fdb45015ed9eeae79a7",
+          "overlay/custom-motions/src/lemlib/chassis/chassis.cpp": "bbdf372b5ef2f26b1dced6329b87a0931722ef8441ee4245d3c429b360addf56",
+          "overlay/custom-motions/src/lemlib/chassis/motions/coordinatePathGeometry.hpp": "3401b2bd7c957bf8da419a29daf00caaaf5f628bf702119bd7b64425b1749758",
+          "overlay/custom-motions/src/lemlib/chassis/motions/dispatch.cpp": "d2a9fda06d5bd94ff4e809a6915ed4342a88dc0e94707f81acb2632eb16fc2c9",
+          "overlay/custom-motions/src/lemlib/chassis/motions/moveDistance.cpp": "e53946ef4930316876c084228175150dfd03add9b1c7a9ab51e5ee220695ef53",
+          "overlay/custom-motions/src/lemlib/chassis/motions/moveToPath.cpp": "34ebae8ebf4dc0b7febac3b60125bcabe8588ad25a0357ff7d998c7d60848797",
+          "overlay/custom-motions/src/lemlib/chassis/motions/moveToPoint.cpp": "cd8acf717c1f37ed897013e8d0a1f15ea38e21d16df3dad6e3f953c6387a267b",
+          "overlay/custom-motions/src/lemlib/chassis/motions/moveToPose.cpp": "890d2aa2fe4800ac7fee5a3d50e30064ed4ba545d714536ab793849a64f93cf3",
+          "overlay/custom-motions/src/lemlib/chassis/motions/moveToPosePath.cpp": "bf44136e589b68b3198c1ff622e0354d9861146fd7b491093cd9615b343a8716",
+          "overlay/custom-motions/src/lemlib/chassis/motions/naturalHeading.hpp": "e3dadd458b4d928660c2c6e23c30c2d4f67ef5afdfc51c62b30387c92baaaf85",
+          "overlay/custom-motions/src/lemlib/chassis/motions/pursuit.cpp": "6545037bdafc6abfff8943cda87b601769f6c4d5a3adc921273adc8f6cf83767",
+          "overlay/custom-motions/src/lemlib/chassis/motions/swingToHeading.cpp": "423404a2b734f230a814f1f510b7d1b494364db6e2508bc73493171e2cf0d2b5",
+          "overlay/custom-motions/src/lemlib/chassis/motions/swingToPoint.cpp": "56693b9d2bdc938d949d0c5da8f3823175780f67d939bd2dbed60d15c3147108",
+          "overlay/custom-motions/src/lemlib/chassis/motions/turnToHeading.cpp": "dc8e2e75a72eb819c0736813bb3a4feca3dd4295e86d097eb2a7fdbefc32f41e",
+          "overlay/custom-motions/src/lemlib/chassis/motions/turnToPoint.cpp": "a448e4ea06904dc286347f4466f4be1559392ece6abde91f7c42f0ea3c59aa4b",
+          "overlay/custom-motions/src/lemlib/chassis/motions/waypointParams.hpp": "4c3dbe735c83d8a0822118504f65285d6469c591570f8c1833c29384f7ae4615"
+        },
+        "metadata": {
+          "description": "Use coordinate paths, pose paths, heading lock and relative distance moves.",
+          "header": "pluslib/api.hpp",
+          "kernel_versions": [
+            "4.2.1",
+            "4.2.2"
+          ],
+          "kind": "native",
+          "lemlib_versions": [
+            "0.5.6"
+          ],
+          "name": "Custom Motions"
+        },
+        "motion_compat": null,
+        "sha256": "2306855c287f93894f13a2ce3a31c39a6b16dbaf8b708915ae8cfa33d5e1479c",
+        "size": 157425,
+        "tested_gains": {}
+      }
+    },
+    "gain-scheduling": {
+      "1.0.0": {
+        "members": {
+          "overlay/gain-scheduling-after-motion/include/lemlib/chassis/chassis.hpp": "327984470b4392874ee74ec747234878b28d71abf29ae70ddd45c70d9c1bbf40",
+          "overlay/gain-scheduling-after-motion/include/lemlib/pid.hpp": "e697c06cfd61eb6251d54219eb5dfeb1158ce9cc8cf38166d85f8c104f6d75d9",
+          "overlay/gain-scheduling-after-motion/src/lemlib/chassis/chassis.cpp": "69ab6dde49c8931e4856c16f3df50d7737029e57cbc237fa1e4eb2769832dcc9",
+          "overlay/gain-scheduling-after-motion/src/lemlib/pid.cpp": "6c8778ae708fc4ba94b62ccb622d80fda196a6b9fa99ef35da7c80fa22b5c493",
+          "overlay/gain-scheduling/include/lemlib/chassis/chassis.hpp": "baa38b8798fd07124fb6556a3b009ade935763baa8af169baeed25d8372b210e",
+          "overlay/gain-scheduling/include/lemlib/pid.hpp": "e697c06cfd61eb6251d54219eb5dfeb1158ce9cc8cf38166d85f8c104f6d75d9",
+          "overlay/gain-scheduling/src/lemlib/chassis/chassis.cpp": "dd9be76d6edcd029edabd3fd8d500ba606b40d012be83b20e0192311a9eda1ee",
+          "overlay/gain-scheduling/src/lemlib/chassis/motions/moveToPoint.cpp": "960536c7f8d865efb20b4fe0ae5f5cc401e635fe159a9544f898c6bc31333b14",
+          "overlay/gain-scheduling/src/lemlib/chassis/motions/moveToPose.cpp": "d07329b6b0b600da5863cf007e744091d8ecd90d94c42b21cc62fd0080c578d1",
+          "overlay/gain-scheduling/src/lemlib/pid.cpp": "6c8778ae708fc4ba94b62ccb622d80fda196a6b9fa99ef35da7c80fa22b5c493"
+        },
+        "metadata": {
+          "description": "Select PID gains by setpoint or error magnitude.",
+          "header": "pluslib/api.hpp",
+          "kernel_versions": [
+            "4.2.1",
+            "4.2.2"
+          ],
+          "kind": "native",
+          "lemlib_versions": [
+            "0.5.6"
+          ],
+          "name": "Gain Scheduling"
+        },
+        "motion_compat": "1.0.0",
+        "sha256": "73a23e40518f62031d60a2ffec819ac8fe0f621bef108234755acc403a759153",
+        "size": 144699,
+        "tested_gains": {}
+      }
+    },
+    "lift-calibration": {
+      "0.1.0": {
+        "members": {
+          "include/pluslib_extensions/lift-calibration/LICENSE": "d7ef7871f68d00e93b9ab6502e7b8ac25cf15758cc901944d27764dc036233cc",
+          "include/pluslib_extensions/lift-calibration/NOTICE.md": "48e80de76913d82a8715e639070ee641b2d5727773718cac97e08f7960918144",
+          "include/pluslib_extensions/lift_calibration.hpp": "0f07ad4ad40836abee59f2b26e84b07e3b6a7e2168664a956428008d7b64c84f"
+        },
+        "metadata": {
+          "description": "Optional two-point linear calibration of lift height from valid distance readings. It does not drive the lift.",
+          "header": "pluslib_extensions/lift_calibration.hpp",
+          "kernel_versions": [
+            "4.2.1",
+            "4.2.2"
+          ],
+          "kind": "helper",
+          "lemlib_versions": [
+            "0.5.6"
+          ],
+          "name": "Lift Calibration"
+        },
+        "motion_compat": null,
+        "sha256": "db0af15d405fe663c3ea9799e0465fca51fd1551b08e2c4168a6396ce1216649",
+        "size": 3647,
+        "tested_gains": {}
+      }
+    },
+    "wall-localization": {
+      "1.0.0": {
+        "members": {
+          "overlay/wall-localization/include/lemlib/distance.hpp": "01391e3d8efe9fb3a26290ae297a8b5eb9e0db1b11593c501c7777d30b07d6ae",
+          "overlay/wall-localization/include/pluslib/wall_localization.hpp": "5f22c287ae2c3bbfd3d5fce52961b7d4d6f8db28def3119cc0d86be881129f4b",
+          "overlay/wall-localization/src/lemlib/chassis/odom.cpp": "5c0f24761d3b722e8dfaa6302039764c2ca61a813ca8b8caf834831ef8c9f46b",
+          "overlay/wall-localization/src/lemlib/chassis/wallFilter.hpp": "3d172792e2aed3b3c0a10bb463c865b8965654bb40fac5f2609c53ee4f01649e"
+        },
+        "metadata": {
+          "description": "Correct odometry using distance sensors and known field walls.",
+          "header": "pluslib/wall_localization.hpp",
+          "kernel_versions": [
+            "4.2.1",
+            "4.2.2"
+          ],
+          "kind": "native",
+          "lemlib_versions": [
+            "0.5.6"
+          ],
+          "name": "Wall Localization"
+        },
+        "motion_compat": null,
+        "sha256": "eb893edb3c31bb78da1b9a2352e4b6299058d23c56d79907be34439c5148c12a",
+        "size": 20674,
+        "tested_gains": {}
+      }
+    }
+  },
+  "schema": 2
+}

@@ -1,0 +1,14 @@
+{
+  "id": "lift-calibration",
+  "description": "Optional two-point linear calibration of lift height from valid distance readings. It does not drive the lift.",
+  "header": "pluslib_extensions/lift_calibration.hpp",
+  "kernel_versions": [
+    "4.2.1",
+    "4.2.2"
+  ],
+  "kind": "helper",
+  "lemlib_versions": [
+    "0.5.6"
+  ],
+  "name": "Lift Calibration"
+}

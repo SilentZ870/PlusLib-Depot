@@ -1,0 +1,14 @@
+{
+  "id": "auto-grab",
+  "description": "Optional distance-based grab trigger with consecutive samples and rearm hysteresis. It issues a request only; your code controls the mechanism.",
+  "header": "pluslib_extensions/auto_grab.hpp",
+  "kernel_versions": [
+    "4.2.1",
+    "4.2.2"
+  ],
+  "kind": "helper",
+  "lemlib_versions": [
+    "0.5.6"
+  ],
+  "name": "Auto Grab"
+}

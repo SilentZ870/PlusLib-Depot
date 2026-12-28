@@ -1,0 +1,7 @@
+Project credit: **Bird’s Aren’t Real (RECF Team 3796B).**
+
+- PlusLib Marketplace composes optional features against [LemLib v0.5.6](https://github.com/LemLib/LemLib/tree/3388145e0d90ee3c7c17d7267a30ef64367df4cb), by Liam Teale and LemLib contributors. Preserve [LICENSE](LICENSE), and [LICENSE.fmt](LICENSE.fmt) for {fmt} by Victor Zverovich and {fmt} contributors.
+- The custom motions and gain schedules originate in [PlusLib v0.2.1](https://github.com/Offbrand-Window/PlusLib/tree/561a209250d8b3f3181395ed524831bafc71adf9).
+- The distance-sensing algorithms were contributed by [SilentZ870](https://github.com/SilentZ870) in [PlusLib PR #1](https://github.com/Offbrand-Window/PlusLib/pull/1), commit `d965dec455b1b86df9f0a06e6685115b11e4a446`, merged at `519170dfb09d8e8754fc3b5918834e7637916c66`. Wall localization is a separately selectable native feature in the marketplace. AutoGrab and LiftCalibration use independent templates, namespaces and headers; an unconfigured lift calibration is invalid.
+- [PlusTune](https://github.com/Offbrand-Window/PlusTune) is a separate desktop application. Compatibility does not imply that its software or captured telemetry is redistributed with the C++ runtime.
+- This is an independent project, not an official release of LemLib, PROS, VEX or RECF. Earlier PlusLib releases were a fork; the current marketplace package is not a second core template to install alongside stock LemLib.

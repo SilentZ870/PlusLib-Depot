@@ -1,0 +1,14 @@
+{
+  "id": "custom-motions",
+  "description": "Use coordinate paths, pose paths, heading lock and relative distance moves.",
+  "header": "pluslib/api.hpp",
+  "kernel_versions": [
+    "4.2.1",
+    "4.2.2"
+  ],
+  "kind": "native",
+  "lemlib_versions": [
+    "0.5.6"
+  ],
+  "name": "Custom Motions"
+}
