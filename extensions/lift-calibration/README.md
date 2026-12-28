@@ -22,4 +22,4 @@ Use the normal project build workflow after installation. Tests must state wheth
 
 ## Contribute
 
-Follow the [SDK release and documentation guide](../../FEATURE_RELEASES.md) and [AI contributor guide](../../AI_CONTRIBUTOR.md). Keep this page current when publishing a new version, preserve API compatibility where possible, and open a reviewable PR.
+Follow the [SDK release and documentation guide](../../FEATURE_RELEASES.md) and [AI contributor guide](../../contributor.md). Keep this page current when publishing a new version, preserve API compatibility where possible, and open a reviewable PR.
