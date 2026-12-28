@@ -12,9 +12,8 @@ updates use GitHub's **Latest** release or `update-manifest.json`.
 | Auto Grab, Lift Calibration | 0.1.0 each |
 
 These represent the feature implementations shipped in Marketplace v0.4.0,
-not five algorithm changes. The v0.5.0 app can reconstruct the five initial
-ZIPs offline from its verified bundle; their source ZIPs are published in [Depot v0.1.0](https://github.com/Official-3796B/PlusLib-Depot/releases/tag/v0.1.0) for auditing.
-To reproduce them: `python scripts/feature_release.py baseline --out dist/features`.
+not five algorithm changes. The v0.5.0 app knows the immutable feature identities offline, but downloads each selected feature’s source from [Depot v0.1.0](https://github.com/Official-3796B/PlusLib-Depot/releases/tag/v0.1.0) for installation (and caches verified bytes for later offline use).
+To reproduce them from the original official Depot tag: `python scripts/feature_release.py baseline --depot ../PlusLib-Depot --out dist/features`.
 The generated manifest matches the initial channel byte-for-byte; the ZIPs use
 sorted paths, a fixed timestamp and no compression.
 
@@ -33,8 +32,7 @@ python scripts/feature_release.py init --id lift-window --kind helper \
   --out ../PlusLib-Depot/extensions/lift-window
 ```
 
-The scaffold contains a declarative `feature.json` and a small compiling C++
-example under `files/`. Replace the example implementation, keeping the entry header,
+The scaffold contains a declarative `feature.json`, a `README.md` API and usage guide, and a small compiling C++ example under `files/`. Replace the example implementation, keeping the entry header,
 and add a test of your own behavior. Choose the appropriate kind:
 
 | Kind | What goes in `files/` | How a project uses it |
@@ -43,7 +41,12 @@ and add a test of your own behavior. Choose the appropriate kind:
 | `native-additive` | Required `overlay/<id>/include/pluslib/addons/<id>/api.hpp`; optional public headers alongside it and C++/.h/.hpp files under `overlay/<id>/src/lemlib/addons/<id>/`. | Include `"pluslib/addons/<id>/api.hpp"`. Source compiles locally into the selected native profile. |
 
 Use a unique lowercase dashed ASCII ID, up to 40 characters; start with a letter.
-Use a C++ namespace derived from your ID (for example `pluslib_extensions::lift_window`).
+Use a C++ namespace derived from your ID (for example `pluslib_extensions::feature_lift_window`
+for a helper, or `lemlib::addons::feature_lift_window` for a native-additive feature).
+For native C++, define your code in the real `lemlib` namespace, **not** `pluslib`,
+which is a namespace alias. A project that includes `pluslib/api.hpp` can call
+`pluslib::addons::feature_lift_window::midpoint(...)`; including the entry header directly
+also supports `lemlib::addons::feature_lift_window::midpoint(...)`.
 The declarative format supports vanilla LemLib 0.5.6 with PROS 4.2.1 and 4.2.2.
 No application plugin modules, shell hooks, network dependencies, arbitrary file
 mapping, feature-to-feature dependencies or overwrites of another package's files.
@@ -59,7 +62,7 @@ python scripts/feature_release.py check --index dist/lift-window/feature-manifes
 
 Open a **Depot** PR with the feature definition, sources, user-facing usage example,
 license/attribution, tests, and the proposed new version record. Explain what
-runs, what changes in the robot project and how you tested it. Do not publish
+runs, what changes in the robot project and how you tested it. Each feature must publish a nonempty UTF-8 `extensions/<id>/README.md` (max 64 KiB) documenting its API, setup, examples, assumptions, limits, tests and credit. The app links directly to this official Depot README. Do not publish
 assets, alter past records, or mark a feature release as the latest app.
 In CI, use a **trusted, commit-pinned SDK checkout** in a separate directory.
 Run its script on the proposed Depot checkout as data:
@@ -67,8 +70,9 @@ Run its script on the proposed Depot checkout as data:
 python trusted-sdk/scripts/feature_release.py check \
   --index candidate/feature-manifest.json --prior base/feature-manifest.json --verify-tree candidate
 ```
-This checks that all supplied `extensions/<id>/feature.json` and `files/` directories
-reproduce their proposed source ZIPs and refuses removed/changed historical records.
+This requires a source directory for every indexed feature, checks that
+`extensions/<id>/feature.json` and `files/` reproduce the latest source ZIP
+for that ID, requires a nonempty safe README, and refuses removed source directories or removed/changed historical records.
 Use `pull_request`, read-only `contents` permissions and no credentials for testing;
 never run a pull request's scripts in a privileged publish job.
 
