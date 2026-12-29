@@ -1,0 +1,14 @@
+{
+  "id": "mcl",
+  "kind": "native-additive",
+  "name": "Monte Carlo Relocalization",
+  "description": "Estimate stationary XY from selected wall distances and a trusted heading with a local particle search. Reject stale, moving or poorly constrained fixes.",
+  "header": "pluslib/addons/mcl/api.hpp",
+  "lemlib_versions": [
+    "0.5.6"
+  ],
+  "kernel_versions": [
+    "4.2.1",
+    "4.2.2"
+  ]
+}

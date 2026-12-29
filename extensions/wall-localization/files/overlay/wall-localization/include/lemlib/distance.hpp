@@ -37,6 +37,9 @@ struct WallConfig {
 struct WallStats {
         bool enabled = false;
         std::array<std::uint32_t, 4> accepted {}, rejected {};
+        std::uint8_t activeMask = 0;
+        // EKF marginal standard deviations in inches, inches and degrees. Negative when unavailable.
+        float sigmaX = -1, sigmaY = -1, sigmaHeading = -1;
 };
 
 /** Copy config once. Success clears counters and leaves localization disabled; failure changes nothing. */
@@ -49,6 +52,8 @@ struct WallStats {
 void disableWallLocalization();
 /** Cumulative per-slot counts since the last successful configuration. Toggling preserves counts. */
 WallStats getWallStats();
+/** Select configured slots 0..3 without resetting the EKF. Zero skips all beams. */
+[[nodiscard]] bool setWallSensorMask(std::uint8_t mask);
 
 /** Convert a raw V5 reading to inches. Ignore errors, missing targets and out-of-range readings. */
 inline std::optional<float> distanceInches(std::int32_t mm) {

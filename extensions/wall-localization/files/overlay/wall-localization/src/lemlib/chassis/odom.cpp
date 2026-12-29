@@ -39,7 +39,12 @@ void lemlib::disableWallLocalization() {
 
 lemlib::WallStats lemlib::getWallStats() {
     std::lock_guard guard(odomMutex);
-    return walls.stats;
+    return walls.snapshot();
+}
+
+bool lemlib::setWallSensorMask(std::uint8_t mask) {
+    std::lock_guard guard(odomMutex);
+    return walls.select(mask);
 }
 
 // tracking thread

@@ -1,0 +1,14 @@
+{
+  "id": "motion-profile",
+  "kind": "native-additive",
+  "name": "Motion Profiling and Feedforward",
+  "description": "Plan timed curved routes with wheel speed, acceleration and braking limits. Compute per-wheel drive commands from measured speeds.",
+  "header": "pluslib/addons/motion-profile/api.hpp",
+  "lemlib_versions": [
+    "0.5.6"
+  ],
+  "kernel_versions": [
+    "4.2.1",
+    "4.2.2"
+  ]
+}

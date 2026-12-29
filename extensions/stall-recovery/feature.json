@@ -1,0 +1,14 @@
+{
+  "id": "stall-recovery",
+  "kind": "native-additive",
+  "name": "Stall Detection and Recovery",
+  "description": "Monitor drive progress, stop on interference and optionally pause and resume once within a fixed deadline.",
+  "header": "pluslib/addons/stall-recovery/api.hpp",
+  "lemlib_versions": [
+    "0.5.6"
+  ],
+  "kernel_versions": [
+    "4.2.1",
+    "4.2.2"
+  ]
+}

@@ -137,8 +137,27 @@ class WallFilter {
             cfg = config;
             configured = true;
             stats = {}; // A successful configuration starts a new session, initially paused.
+            select(15);
             reset();
             return true;
+        }
+
+        bool select(std::uint8_t mask) {
+            if (!configured || mask > 15) return false;
+            stats.activeMask = 0;
+            for (unsigned i = 0; i < cfg.sensors.size(); ++i)
+                if (cfg.sensors[i].port) stats.activeMask |= mask & (1u << i);
+            return true;
+        }
+
+        WallStats snapshot() const {
+            auto value = stats;
+            if (stats.enabled && cfg.mode == WallMode::ExtendedKalman) {
+                value.sigmaX = std::sqrt(p[0][0]);
+                value.sigmaY = std::sqrt(p[1][1]);
+                value.sigmaHeading = std::sqrt(p[2][2]) / rad;
+            }
+            return value;
         }
 
         bool toggle(bool enabled) {
@@ -165,7 +184,7 @@ class WallFilter {
             sampleNow = false;
             for (unsigned i = 0; i < cfg.sensors.size(); ++i) {
                 const auto& sensor = cfg.sensors[i];
-                if (!sensor.port) continue;
+                if (!sensor.port || !(stats.activeMask & (1u << i))) continue;
                 if (correct(pose, sensor)) ++stats.accepted[i];
                 else ++stats.rejected[i];
             }

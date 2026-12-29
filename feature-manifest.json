@@ -66,6 +66,31 @@
         "tested_gains": {}
       }
     },
+    "drive-telemetry": {
+      "0.1.0": {
+        "members": {
+          "overlay/drive-telemetry/include/pluslib/addons/drive-telemetry/api.hpp": "4460ebc8f8b1fcfbe7114e40ddf21b025a534a102d75bc9d141f8aaec58d46d2",
+          "overlay/drive-telemetry/src/lemlib/addons/drive-telemetry/drive-telemetry.cpp": "63e8f8131e96881bbf38f92b8eec80888922e21583df402cfd65b9cc23f49fce"
+        },
+        "metadata": {
+          "description": "Buffer and export timestamped robot, reference and wheel data for the companion live viewer, offline replay and simulator fitting.",
+          "header": "pluslib/addons/drive-telemetry/api.hpp",
+          "kernel_versions": [
+            "4.2.1",
+            "4.2.2"
+          ],
+          "kind": "native-additive",
+          "lemlib_versions": [
+            "0.5.6"
+          ],
+          "name": "Drive Telemetry and Replay"
+        },
+        "motion_compat": null,
+        "sha256": "2bf2669b51645f9b27d6b03fc1532514dc46c7e99fcb9421caf06fff7c5263fe",
+        "size": 4325,
+        "tested_gains": {}
+      }
+    },
     "gain-scheduling": {
       "1.0.0": {
         "members": {
@@ -125,6 +150,106 @@
         "tested_gains": {}
       }
     },
+    "mcl": {
+      "0.1.0": {
+        "members": {
+          "overlay/mcl/include/pluslib/addons/mcl/api.hpp": "e5d9bd8a6af07ca5ab21052a2c473bdc52210704ac0492b834bbd53a3783eb17",
+          "overlay/mcl/src/lemlib/addons/mcl/mcl.cpp": "ad503ca02907cd0a77f517ef5e908c9e40b73392e094a7c151f240a0f06f848c"
+        },
+        "metadata": {
+          "description": "Estimate stationary XY from selected wall distances and a trusted heading with a local particle search. Reject stale, moving or poorly constrained fixes.",
+          "header": "pluslib/addons/mcl/api.hpp",
+          "kernel_versions": [
+            "4.2.1",
+            "4.2.2"
+          ],
+          "kind": "native-additive",
+          "lemlib_versions": [
+            "0.5.6"
+          ],
+          "name": "Monte Carlo Relocalization"
+        },
+        "motion_compat": null,
+        "sha256": "be2990cac7ddf20a2fd8ac9485203ab766861e92862deb473ba520447c09c5f9",
+        "size": 8164,
+        "tested_gains": {}
+      }
+    },
+    "motion-profile": {
+      "0.1.0": {
+        "members": {
+          "overlay/motion-profile/include/pluslib/addons/motion-profile/api.hpp": "28d194d77aa65dcecb8639f0972c3da30813433c0fb25ba0e07abdfbea0cb1c7",
+          "overlay/motion-profile/src/lemlib/addons/motion-profile/motion-profile.cpp": "1b894f213ec564460e8d96393f67f07e4ff08c13fc7ea318872b5dbe0aaa5d13"
+        },
+        "metadata": {
+          "description": "Plan timed curved routes with wheel speed, acceleration and braking limits. Compute per-wheel drive commands from measured speeds.",
+          "header": "pluslib/addons/motion-profile/api.hpp",
+          "kernel_versions": [
+            "4.2.1",
+            "4.2.2"
+          ],
+          "kind": "native-additive",
+          "lemlib_versions": [
+            "0.5.6"
+          ],
+          "name": "Motion Profiling and Feedforward"
+        },
+        "motion_compat": null,
+        "sha256": "60a464ae468a97634355ab4ec55aeb23dbbd27287c0274bb556175b3f63333cf",
+        "size": 8469,
+        "tested_gains": {}
+      }
+    },
+    "ramsete": {
+      "0.1.0": {
+        "members": {
+          "overlay/ramsete/include/pluslib/addons/ramsete/api.hpp": "d0422533e155571df05f058f722a94432faf2a0ffe0128f6c3a4cf52d3c696ef",
+          "overlay/ramsete/src/lemlib/addons/ramsete/ramsete.cpp": "cc7097c246c8cd16914b1836df39cc71c9861755e27f7ad208319c4919bfcbfc"
+        },
+        "metadata": {
+          "description": "Track timed poses with differential-drive feedback, wheel speed limits, a settle window and timeout.",
+          "header": "pluslib/addons/ramsete/api.hpp",
+          "kernel_versions": [
+            "4.2.1",
+            "4.2.2"
+          ],
+          "kind": "native-additive",
+          "lemlib_versions": [
+            "0.5.6"
+          ],
+          "name": "RAMSETE Trajectory Tracking"
+        },
+        "motion_compat": null,
+        "sha256": "ba56ce06e0e567be91c09d5bba34f4212e40a624e49f8fcf44f3446618c31d79",
+        "size": 4137,
+        "tested_gains": {}
+      }
+    },
+    "stall-recovery": {
+      "0.1.0": {
+        "members": {
+          "overlay/stall-recovery/include/pluslib/addons/stall-recovery/api.hpp": "f760361c99aeb0b3201ee6ead023d4793683fe8cb039121c2bd0664fa4aa69ac",
+          "overlay/stall-recovery/src/lemlib/addons/stall-recovery/stall-recovery.cpp": "d94916518072bb00806af207e1093984ec5169e2e8b4fe7a899236fa42080ba3"
+        },
+        "metadata": {
+          "description": "Monitor drive progress, stop on interference and optionally pause and resume once within a fixed deadline.",
+          "header": "pluslib/addons/stall-recovery/api.hpp",
+          "kernel_versions": [
+            "4.2.1",
+            "4.2.2"
+          ],
+          "kind": "native-additive",
+          "lemlib_versions": [
+            "0.5.6"
+          ],
+          "name": "Stall Detection and Recovery"
+        },
+        "motion_compat": null,
+        "sha256": "fd03f523447db7fa9b5038055288f20bd5a7111db94b28937357b655497e15a0",
+        "size": 3957,
+        "tested_gains": {}
+      }
+    },
     "wall-localization": {
       "1.0.0": {
         "members": {
@@ -149,6 +274,31 @@
         "motion_compat": null,
         "sha256": "eb893edb3c31bb78da1b9a2352e4b6299058d23c56d79907be34439c5148c12a",
         "size": 20674,
+        "tested_gains": {}
+      },
+      "1.1.0": {
+        "members": {
+          "overlay/wall-localization/include/lemlib/distance.hpp": "a9da76c6c7cff099e2d05f6aa5133917f7138e647081d75e6f24fbe1e4c07a25",
+          "overlay/wall-localization/include/pluslib/wall_localization.hpp": "5f22c287ae2c3bbfd3d5fce52961b7d4d6f8db28def3119cc0d86be881129f4b",
+          "overlay/wall-localization/src/lemlib/chassis/odom.cpp": "3cf862ba6e90ec34d0e789e6af4f8c7892e5d463df15fa0d9f523176073d75df",
+          "overlay/wall-localization/src/lemlib/chassis/wallFilter.hpp": "f38b6708e59e0237ddc50229373eff1cf46be90fd95948a77a46220e4f666b0a"
+        },
+        "metadata": {
+          "description": "Correct odometry using distance sensors and known field walls.",
+          "header": "pluslib/wall_localization.hpp",
+          "kernel_versions": [
+            "4.2.1",
+            "4.2.2"
+          ],
+          "kind": "native",
+          "lemlib_versions": [
+            "0.5.6"
+          ],
+          "name": "Wall Localization"
+        },
+        "motion_compat": null,
+        "sha256": "390ce87fb17e0e21956b251e70ba615fd426e5bb1e36e14fee85de8bb2d952a9",
+        "size": 21868,
         "tested_gains": {}
       }
     }

@@ -1,0 +1,14 @@
+{
+  "id": "drive-telemetry",
+  "kind": "native-additive",
+  "name": "Drive Telemetry and Replay",
+  "description": "Buffer and export timestamped robot, reference and wheel data for the companion live viewer, offline replay and simulator fitting.",
+  "header": "pluslib/addons/drive-telemetry/api.hpp",
+  "lemlib_versions": [
+    "0.5.6"
+  ],
+  "kernel_versions": [
+    "4.2.1",
+    "4.2.2"
+  ]
+}
